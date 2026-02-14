@@ -1,0 +1,84 @@
+<div class="app-container">
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <h1 class="title">AI Chat</h1>
+      <div class="header-actions">
+        <div class="model-selector">
+          <button class="model-button" (click)="toggleModelSelector()">
+            {{ getSelectedModelName() }}
+            <span class="arrow">▼</span>
+          </button>
+          <div class="model-dropdown" *ngIf="showModelSelector">
+            <div 
+              *ngFor="let model of models" 
+              class="model-option"
+              (click)="selectModel(model.id)"
+              [class.selected]="model.id === selectedModel">
+              <div class="model-name">{{ model.name }}</div>
+              <div class="model-description">{{ model.description }}</div>
+            </div>
+          </div>
+        </div>
+        <button class="clear-button" (click)="clearChat()">Clear Chat</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Messages Container -->
+  <div class="messages-container" #messagesContainer>
+    <div class="messages">
+      <div 
+        *ngFor="let message of messages" 
+        class="message"
+        [class.user-message]="message.role === 'user'"
+        [class.assistant-message]="message.role === 'assistant'">
+        <div class="message-avatar">
+          <span *ngIf="message.role === 'user'">👤</span>
+          <span *ngIf="message.role === 'assistant'">🤖</span>
+        </div>
+        <div class="message-content">
+          <div class="message-role">
+            {{ message.role === 'user' ? 'You' : 'Assistant' }}
+          </div>
+          <div class="message-text">{{ message.content }}</div>
+        </div>
+      </div>
+      
+      <!-- Loading indicator -->
+      <div class="message assistant-message" *ngIf="isLoading">
+        <div class="message-avatar">
+          <span>🤖</span>
+        </div>
+        <div class="message-content">
+          <div class="message-role">Assistant</div>
+          <div class="loading-dots">
+            <span></span>
+            <span></span>
+            <span></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Input Area -->
+  <div class="input-container">
+    <div class="input-wrapper">
+      <textarea
+        [(ngModel)]="userInput"
+        (keypress)="onKeyPress($event)"
+        placeholder="Type your message here... (Press Enter to send, Shift+Enter for new line)"
+        class="message-input"
+        [disabled]="isLoading"
+        rows="1"></textarea>
+      <button 
+        class="send-button"
+        (click)="sendMessage()"
+        [disabled]="!userInput.trim() || isLoading">
+        <span *ngIf="!isLoading">Send</span>
+        <span *ngIf="isLoading">...</span>
+      </button>
+    </div>
+  </div>
+</div>
