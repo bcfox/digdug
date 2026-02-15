@@ -2,7 +2,12 @@
   <!-- Header -->
   <header class="header">
     <div class="header-content">
-      <h1 class="title">AI Chat</h1>
+      <div class="title-section">
+        <h1 class="title">Digger</h1>
+        <button class="api-docs-button" (click)="openApiDocs()" title="Open API Documentation">
+          📚
+        </button>
+      </div>
       <div class="header-actions">
         <div class="model-selector">
           <button class="model-button" (click)="toggleModelSelector()">
@@ -10,8 +15,8 @@
             <span class="arrow">▼</span>
           </button>
           <div class="model-dropdown" *ngIf="showModelSelector">
-            <div 
-              *ngFor="let model of models" 
+            <div
+              *ngFor="let model of models"
               class="model-option"
               (click)="selectModel(model.id)"
               [class.selected]="model.id === selectedModel">
@@ -20,6 +25,9 @@
             </div>
           </div>
         </div>
+        <button class="theme-toggle" (click)="toggleDarkMode()" title="Toggle dark mode">
+          {{ isDarkMode ? '☀️' : '🌙' }}
+        </button>
         <button class="clear-button" (click)="clearChat()">Clear Chat</button>
       </div>
     </div>

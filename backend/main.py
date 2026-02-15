@@ -6,8 +6,19 @@ import anthropic
 import os
 from datetime import datetime
 import traceback
+from dotenv import load_dotenv
+from pathlib import Path
+from routers import stocks
+
+# Load environment variables from .env file
+# Use explicit path so it works regardless of working directory
+ENV_PATH = Path(__file__).resolve().parent / '.env'
+load_dotenv(dotenv_path=ENV_PATH)
 
 app = FastAPI(title="AI Chat API")
+
+# Include routers
+app.include_router(stocks.router)
 
 # Configure CORS
 app.add_middleware(
@@ -33,9 +44,13 @@ class ChatResponse(BaseModel):
     message: Message
     usage: Optional[dict] = None
 
+#api_key = os.environ.get("ANTHROPIC_API_KEY")
+api_key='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'
+print(f"Starting up {api_key}")
+
 # Initialize Anthropic client
 # You'll need to set ANTHROPIC_API_KEY environment variable
-client = anthropic.Anthropic(api_key=os.environ.get("ANTHROPIC_API_KEY"))
+client = anthropic.Anthropic(api_key=api_key)
 
 @app.get("/")
 async def root():

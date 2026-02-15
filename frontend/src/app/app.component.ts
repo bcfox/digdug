@@ -12,19 +12,21 @@ import { ChatService, Message, Model } from './chat.service';
 })
 export class AppComponent implements OnInit, AfterViewChecked {
   @ViewChild('messagesContainer') private messagesContainer!: ElementRef;
-  
+
   messages: Message[] = [];
   userInput = '';
   isLoading = false;
   models: Model[] = [];
   selectedModel = 'claude-sonnet-4-5-20250929';
   showModelSelector = false;
+  isDarkMode = true;
   private shouldScrollToBottom = false;
 
   constructor(private chatService: ChatService) {}
 
   ngOnInit() {
     this.loadModels();
+    this.loadDarkModePreference();
     // Add welcome message
     this.messages.push({
       role: 'assistant',
@@ -121,9 +123,35 @@ export class AppComponent implements OnInit, AfterViewChecked {
     }
   }
 
+  toggleDarkMode() {
+    this.isDarkMode = !this.isDarkMode;
+    if (this.isDarkMode) {
+      document.body.classList.add('dark-mode');
+    } else {
+      document.body.classList.remove('dark-mode');
+    }
+    localStorage.setItem('darkMode', this.isDarkMode.toString());
+  }
+
+  openApiDocs() {
+    window.open('http://localhost:8000/docs', '_blank');
+  }
+
+  private loadDarkModePreference() {
+    const savedPreference = localStorage.getItem('darkMode');
+    if (savedPreference === 'false') {
+      this.isDarkMode = false;
+      document.body.classList.remove('dark-mode');
+    } else {
+      // Default to dark mode
+      this.isDarkMode = true;
+      document.body.classList.add('dark-mode');
+    }
+  }
+
   private scrollToBottom(): void {
     try {
-      this.messagesContainer.nativeElement.scrollTop = 
+      this.messagesContainer.nativeElement.scrollTop =
         this.messagesContainer.nativeElement.scrollHeight;
     } catch(err) {
       console.error('Error scrolling to bottom:', err);
