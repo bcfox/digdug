@@ -44,8 +44,7 @@ class ChatResponse(BaseModel):
     message: Message
     usage: Optional[dict] = None
 
-#api_key = os.environ.get("ANTHROPIC_API_KEY")
-api_key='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'
+api_key = os.environ.get("ANTHROPIC_API_KEY")
 print(f"Starting up {api_key}")
 
 # Initialize Anthropic client
